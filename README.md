@@ -2,7 +2,13 @@
 
 ## Descrição
 
-Este programa permite registrar os resultados dos testes de software realizados em cada sprint de um projeto. Com base na quantidade de testes executados e na quantidade de testes com falha, calcula a taxa de aprovação e verifica se a meta de 90% foi atingida.
+Este programa foi desenvolvido em linguagem C com o objetivo de auxiliar no acompanhamento e na avaliação dos testes de software realizados durante as sprints de um projeto.
+
+Por meio do registro da quantidade de testes executados e da quantidade de testes que apresentaram falhas em cada sprint, o sistema calcula automaticamente a taxa de aprovação, classifica os resultados e verifica o cumprimento da meta mínima de 90%.
+
+Além disso, o programa apresenta um resumo geral do desempenho das sprints, permitindo analisar indicadores como média de aprovação, maior e menor taxa registrada e quantidade de sprints que atingiram a meta estabelecida.
+
+Dessa forma, a aplicação facilita o monitoramento da qualidade do software, contribuindo para a identificação de possíveis problemas e para uma melhor avaliação dos resultados obtidos ao longo do desenvolvimento do projeto.
 
 O programa também apresenta as taxas registradas e um resumo com o total de testes executados, o total de falhas, a média, a maior e a menor taxa de aprovação, o desvio-padrão e a quantidade de sprints que atingiram a meta.
 
