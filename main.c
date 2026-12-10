@@ -211,7 +211,7 @@ int main(void)
     printf("Meta de aprovacao: %.0f%%\n", META);
 
     do {
-               printf("\n========================================\n");
+      printf("\n========================================\n");
         printf("              APSOLUTIONS               \n");
         printf("    CONTROLE DE TESTES POR SPRINT       \n");
         printf("========================================\n");
