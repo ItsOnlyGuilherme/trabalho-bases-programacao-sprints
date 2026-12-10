@@ -213,15 +213,30 @@ int main(void)
     printf("Meta de aprovacao: %.0f%%\n", META);
 
     do {
-        printf("\nMenu:\n");
-        printf("1 - Registrar sprints\n");
-        printf("2 - Exibir taxas registradas\n");
-        printf("3 - Exibir resumo\n");
-        printf("0 - Sair\n");
+               printf("\n========================================\n");
+        printf("              APSOLUTIONS               \n");
+        printf("    CONTROLE DE TESTES POR SPRINT       \n");
+        printf("========================================\n");
+        printf("              MENU PRINCIPAL            \n");
+        printf("----------------------------------------\n");
+        printf(" [1] Registrar sprints\n");
+        printf(" [2] Exibir taxas registradas\n");
+        printf(" [3] Exibir resumo geral\n");
+        printf(" [0] Encerrar programa\n");
+        printf("----------------------------------------\n");
         printf("Escolha uma opcao: ");
+
         if (scanf("%d", &opcao) != 1) {
-            printf("Erro: digite um numero inteiro.\n");
-            while (getchar() != '\n');
+            printf("\nErro: digite um numero inteiro.\n");
+
+            int caractere;
+            while ((caractere = getchar()) != '\n' &&
+                   caractere != EOF);
+
+            opcao = -1;
+        }
+        else if (opcao < 0 || opcao > 3) {
+            printf("\nErro: escolha uma opcao de 0 a 3.\n");
             opcao = -1;
         }
 
