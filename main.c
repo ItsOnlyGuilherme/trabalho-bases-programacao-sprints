@@ -61,13 +61,13 @@ void exibirClassificacao(char status)
            printf("Parabéns! Você atingiu a meta.\n");
             break;
         case 'B':
-            printf("Atencao: abaixo da meta, mas acima de 70%%\n");
+          printf("Quase lá! Você está abaixo da meta, mas acima de 70%%.\n");
             break;
         case 'C':
-            printf("Abaixo da meta\n");
+            printf("Meta não atingida.\n");
             break;
         default:
-            printf("Classificacao invalida\n");
+           printf("Erro: classificação inválida.\n");
             break;
     }
 }
