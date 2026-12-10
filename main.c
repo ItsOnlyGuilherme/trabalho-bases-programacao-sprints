@@ -191,16 +191,14 @@ void exibirResumo(double taxas[], int executados[], int falhas[], int n)
     media = calcularMedia(taxas, n);
     desvio = calcularDesvioPadrao(taxas, n, media);
 
-    printf("\nResumo:\n");
-    printf("Total de testes executados: %d\n", totalExec);
-    printf("Total de testes com falha: %d\n", totalFalhas);
-    printf("Media da taxa de aprovacao: %.1f%%\n", media);
-    printf("Maior taxa: %.1f%%\n", maior);
-    printf("Menor taxa: %.1f%%\n", menor);
-    printf("Desvio-padrao das taxas: %.1f\n", desvio);
-    printf("Sprints que atingiram a meta: %d de %d\n", naMeta, n);
-}
-
+    printf("\n===== RESUMO GERAL =====\n");
+printf("Quantidade total de testes executados: %d\n", totalExec);
+printf("Quantidade total de testes com falha: %d\n", totalFalhas);
+printf("Taxa media de aprovacao: %.1f%%\n", media);
+printf("Maior taxa de aprovacao: %.1f%%\n", maior);
+printf("Menor taxa de aprovacao: %.1f%%\n", menor);
+printf("Desvio padrao das taxas de aprovacao: %.1f\n", desvio);
+printf("Quantidade de sprints que atingiram a meta: %d de %d\n", naMeta, n);
 int main(void)
 {
     double taxas[MAX_SPRINTS];
