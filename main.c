@@ -1,3 +1,4 @@
+
 /* Programa em C para acompanhamento de testes de software por sprint
    Problema: calcular a taxa de aprovacao dos testes ao final de cada
    sprint e verificar se a meta de 90% foi atingida (empresa APsolutions).
@@ -15,91 +16,97 @@ int lerInteiroValido(char mensagem[], int minimo, int maximo)
 {
     int valor;
     int leu;
+    int caractere;
 
     do {
         printf("%s", mensagem);
         leu = scanf("%d", &valor);
+
         if (leu != 1) {
             printf("Erro: digite um numero inteiro.\n");
-            while (getchar() != '\n');
+
+            while ((caractere = getchar()) != '\n' &&
+                   caractere != EOF);
+
             valor = minimo - 1;
+
         } else if (valor < minimo || valor > maximo) {
-            printf("Erro: digite um valor entre %d e %d.\n", minimo, maximo);
+            printf("Erro: digite um valor entre %d e %d.\n",
+                   minimo, maximo);
         }
+
     } while (leu != 1 || valor < minimo || valor > maximo);
 
     return valor;
 }
 
-/* Calcula a taxa de aprovacao de uma sprint. Retorna float. */
+/* Calcula a taxa de aprovacao de uma sprint. */
 float calcularTaxa(int executados, int falhas)
 {
     return (float)(executados - falhas) / executados * 100;
 }
 
-/* Classifica a taxa: 'A' meta atingida, 'B' atencao, 'C' abaixo da meta. */
+/* Classifica a taxa de aprovacao. */
 char classificarTaxa(float taxa)
 {
-    char status;
-
     if (taxa >= META) {
-        status = 'A';
+        return 'A';
     } else if (taxa >= ATENCAO) {
-        status = 'B';
+        return 'B';
     } else {
-        status = 'C';
+        return 'C';
     }
-
-    return status;
 }
 
-/* Exibe a mensagem correspondente a classificacao (switch-case). */
+/* Exibe a mensagem correspondente a classificacao. */
 void exibirClassificacao(char status)
 {
     switch (status) {
         case 'A':
-           printf("Parabéns! Você atingiu a meta.\n");
+            printf("Parabens! Voce atingiu a meta.\n");
             break;
+
         case 'B':
-          printf("Quase lá! Você está abaixo da meta, mas acima de 70%%.\n");
+            printf("Quase la! Voce esta abaixo da meta, mas acima de 70%%.\n");
             break;
+
         case 'C':
-            printf("Meta não atingida.\n");
+            printf("Meta nao atingida.\n");
             break;
+
         default:
-           printf("Erro: classificação inválida.\n");
+            printf("Erro: classificacao invalida.\n");
             break;
     }
 }
 
-/* Calcula a media das taxas guardadas no vetor. Retorna double. */
+/* Calcula a media das taxas guardadas no vetor. */
 double calcularMedia(double taxas[], int n)
 {
     double soma = 0.0;
     int i;
 
     for (i = 0; i < n; i++) {
-        soma = soma + taxas[i];
+        soma += taxas[i];
     }
 
     return soma / n;
 }
 
-/* Calcula o desvio-padrao das taxas (usa sqrt, de math.h). */
+/* Calcula o desvio-padrao das taxas. */
 double calcularDesvioPadrao(double taxas[], int n, double media)
 {
     double soma = 0.0;
     int i;
 
     for (i = 0; i < n; i++) {
-        soma = soma + (taxas[i] - media) * (taxas[i] - media);
+        soma += (taxas[i] - media) * (taxas[i] - media);
     }
 
     return sqrt(soma / n);
 }
 
-/* Registra as sprints: le os dados, guarda nos vetores e exibe cada taxa.
-   Retorna a quantidade de sprints registradas. */
+/* Registra as sprints e armazena os dados nos vetores. */
 int registrarSprints(double taxas[], int executados[], int falhas[])
 {
     int n;
@@ -109,29 +116,40 @@ int registrarSprints(double taxas[], int executados[], int falhas[])
     float taxa;
     char status;
 
-    n = lerInteiroValido("Quantas sprints deseja registrar (1 a 10)? ", 1, MAX_SPRINTS);
+    n = lerInteiroValido(
+        "Quantas sprints deseja registrar (1 a 10)? ",
+        1, MAX_SPRINTS
+    );
 
     for (i = 0; i < n; i++) {
+
         printf("\nSprint %d\n", i + 1);
-        exec = lerInteiroValido("Testes executados: ", 1, 10000);
+
+        exec = lerInteiroValido(
+            "Testes executados: ", 1, 10000
+        );
 
         do {
-            fal = lerInteiroValido("Testes com falha: ", 0, 10000);
-            if (fal < 0 || fal > exec) {
-                printf("Erro: as falhas devem estar entre 0 e %d.\n", exec);
-            }
-        } while (fal < 0 || fal > exec);
+            fal = lerInteiroValido(
+                "Testes com falha: ", 0, 10000
+            );
 
-        /* A condicao abaixo usa &&: so aceita dados validos. */
-        if (exec > 0 && fal >= 0 && fal <= exec) {
-            taxa = calcularTaxa(exec, fal);
-            status = classificarTaxa(taxa);
-            taxas[i] = taxa;
-            executados[i] = exec;
-            falhas[i] = fal;
-            printf("Taxa de aprovacao: %.1f%% - ", taxa);
-            exibirClassificacao(status);
-        }
+            if (fal > exec) {
+                printf("Erro: as falhas devem estar entre 0 e %d.\n",
+                       exec);
+            }
+
+        } while (fal > exec);
+
+        taxa = calcularTaxa(exec, fal);
+        status = classificarTaxa(taxa);
+
+        taxas[i] = taxa;
+        executados[i] = exec;
+        falhas[i] = fal;
+
+        printf("Taxa de aprovacao: %.1f%% - ", taxa);
+        exibirClassificacao(status);
     }
 
     return n;
@@ -141,26 +159,28 @@ int registrarSprints(double taxas[], int executados[], int falhas[])
 void exibirTaxas(double taxas[], int n)
 {
     int i;
-    int temDados = (n > 0);
 
-    if (!temDados) {
+    if (n == 0) {
         printf("Nenhuma sprint registrada. Escolha a opcao 1 no menu.\n");
         return;
     }
 
-    printf("\nTaxas registradas:\n");
+    printf("\n===== TAXAS REGISTRADAS =====\n");
+
     for (i = 0; i < n; i++) {
         printf("Sprint %d: %.1f%%\n", i + 1, taxas[i]);
     }
 }
 
-/* Exibe o resumo: totais, media, maior, menor, desvio e sprints na meta. */
-void exibirResumo(double taxas[], int executados[], int falhas[], int n)
+/* Exibe o resumo estatistico geral. */
+void exibirResumo(double taxas[], int executados[],
+                  int falhas[], int n)
 {
     int i;
     int totalExec = 0;
     int totalFalhas = 0;
     int naMeta = 0;
+
     double maior;
     double menor;
     double media;
@@ -175,14 +195,18 @@ void exibirResumo(double taxas[], int executados[], int falhas[], int n)
     menor = taxas[0];
 
     for (i = 0; i < n; i++) {
-        totalExec = totalExec + executados[i];
-        totalFalhas = totalFalhas + falhas[i];
+
+        totalExec += executados[i];
+        totalFalhas += falhas[i];
+
         if (taxas[i] > maior) {
             maior = taxas[i];
         }
+
         if (taxas[i] < menor) {
             menor = taxas[i];
         }
+
         if (taxas[i] >= META) {
             naMeta++;
         }
@@ -191,27 +215,35 @@ void exibirResumo(double taxas[], int executados[], int falhas[], int n)
     media = calcularMedia(taxas, n);
     desvio = calcularDesvioPadrao(taxas, n, media);
 
-    printf("\n===== RESUMO GERAL =====\n");
-printf("Quantidade total de testes executados: %d\n", totalExec);
-printf("Quantidade total de testes com falha: %d\n", totalFalhas);
-printf("Taxa media de aprovacao: %.1f%%\n", media);
-printf("Maior taxa de aprovacao: %.1f%%\n", maior);
-printf("Menor taxa de aprovacao: %.1f%%\n", menor);
-printf("Desvio padrao das taxas de aprovacao: %.1f\n", desvio);
-printf("Quantidade de sprints que atingiram a meta: %d de %d\n", naMeta, n);
+    printf("\n========== RESUMO GERAL ==========\n");
+
+    printf("Quantidade total de testes executados: %d\n", totalExec);
+    printf("Quantidade total de testes com falha: %d\n", totalFalhas);
+    printf("Taxa media de aprovacao: %.1f%%\n", media);
+    printf("Maior taxa de aprovacao: %.1f%%\n", maior);
+    printf("Menor taxa de aprovacao: %.1f%%\n", menor);
+    printf("Desvio padrao das taxas de aprovacao: %.1f\n", desvio);
+    printf("Quantidade de sprints que atingiram a meta: %d de %d\n",
+           naMeta, n);
+}
+
+/* Funcao principal do programa. */
 int main(void)
 {
     double taxas[MAX_SPRINTS];
     int executados[MAX_SPRINTS];
     int falhas[MAX_SPRINTS];
+
     int n = 0;
     int opcao;
+    int caractere;
 
     printf("Programa em C para acompanhamento de testes por sprint\n");
     printf("Meta de aprovacao: %.0f%%\n", META);
 
     do {
-      printf("\n========================================\n");
+
+        printf("\n========================================\n");
         printf("              APSOLUTIONS               \n");
         printf("    CONTROLE DE TESTES POR SPRINT       \n");
         printf("========================================\n");
@@ -225,36 +257,42 @@ int main(void)
         printf("Escolha uma opcao: ");
 
         if (scanf("%d", &opcao) != 1) {
+
             printf("\nErro: digite um numero inteiro.\n");
 
-            int caractere;
             while ((caractere = getchar()) != '\n' &&
                    caractere != EOF);
 
             opcao = -1;
-        }
-        else if (opcao < 0 || opcao > 3) {
+
+        } else if (opcao < 0 || opcao > 3) {
+
             printf("\nErro: escolha uma opcao de 0 a 3.\n");
             opcao = -1;
         }
 
-        switch (opcao) {
-            case 1:
-                n = registrarSprints(taxas, executados, falhas);
-                break;
-            case 2:
-                exibirTaxas(taxas, n);
-                break;
-            case 3:
-                exibirResumo(taxas, executados, falhas, n);
-                break;
-            case 0:
-                printf("Encerrando o programa.\n");
-                break;
-            default:
-                printf("Opcao invalida. Escolha 0, 1, 2 ou 3.\n");
-                break;
+        if (opcao != -1) {
+
+            switch (opcao) {
+
+                case 1:
+                    n = registrarSprints(taxas, executados, falhas);
+                    break;
+
+                case 2:
+                    exibirTaxas(taxas, n);
+                    break;
+
+                case 3:
+                    exibirResumo(taxas, executados, falhas, n);
+                    break;
+
+                case 0:
+                    printf("Encerrando o programa.\n");
+                    break;
+            }
         }
+
     } while (opcao != 0);
 
     return 0;
