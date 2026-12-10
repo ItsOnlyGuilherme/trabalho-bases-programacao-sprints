@@ -58,7 +58,7 @@ void exibirClassificacao(char status)
 {
     switch (status) {
         case 'A':
-            printf("Meta atingida\n");
+           printf("Parabéns! Você atingiu a meta.\n");
             break;
         case 'B':
             printf("Atencao: abaixo da meta, mas acima de 70%%\n");
