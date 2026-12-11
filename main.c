@@ -271,29 +271,40 @@ int main(void)
             opcao = -1;
         }
 
-        if (opcao != -1) {
+        
+if (opcao != -1) {
 
-            switch (opcao) {
+    switch (opcao) {
 
-                case 1:
-                    n = registrarSprints(taxas, executados, falhas);
-                    break;
+        case 1:
+            n = registrarSprints(taxas, executados, falhas);
+            break;
 
-                case 2:
-                    exibirTaxas(taxas, n);
-                    break;
+        case 2:
+            exibirTaxas(taxas, n);
+            break;
 
-                case 3:
-                    exibirResumo(taxas, executados, falhas, n);
-                    break;
+        case 3:
+            exibirResumo(taxas, executados, falhas, n);
+            break;
 
-                case 0:
-                    printf("Encerrando o programa.\n");
-                    break;
-            }
-        }
+        case 0:
+            printf("\n================================\n");
+            printf("   PROGRAMA ENCERRADO!\n");
+            printf("   Obrigado por utilizar.\n");
+            printf("================================\n");
+            break;
 
-    } while (opcao != 0);
-
-    return 0;
+        default:
+            printf("\n[ERRO] Opcao invalida!\n");
+            break;
+    }
 }
+
+} while (opcao != 0);
+
+return 0;
+}
+
+
+
